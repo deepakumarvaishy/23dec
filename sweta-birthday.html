@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweta ka surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,500;1,600&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b0f24;--ink:#fff4f8;--pink:#ff5c93;--gold:#ffd36e;--mint:#5ef0c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0,#3a1b4d,var(--bg) 65%) fixed;background-color:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+section{display:none;min-height:100vh;min-height:100dvh;padding:32px 16px;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:in .6s ease}
+section.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1,h2{font-family:Fraunces,serif;font-style:italic;line-height:1.15}
+h1{font-size:64px;color:var(--gold)}h2{font-size:32px}
+button{font:800 17px Nunito,sans-serif;border:0;border-radius:99px;padding:14px 32px;background:var(--pink);color:#2a0a18;cursor:pointer}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hide{visibility:hidden}
+.bubble{width:min(340px,100%);min-height:190px;display:grid;place-items:center;padding:24px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff22;font:600 24px/1.4 Caveat,cursive;font-size:29px}
+#sky{position:relative;width:min(360px,100%);height:340px}
+.bal{position:absolute;width:74px;height:92px;border-radius:50%;padding:0;animation:float 2.4s ease-in-out infinite alternate}
+.bal::after{content:"";position:absolute;left:36px;top:92px;width:1px;height:60px;background:#ffffff66}
+@keyframes float{to{transform:translateY(-22px)}}
+.word{position:absolute;font:italic 600 28px Fraunces,serif;animation:in .5s}
+.cake{position:relative;width:240px;height:210px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px 16px 8px 8px;background:linear-gradient(#fff0f5 0 18px,#ff9dbd 18px)}
+.t1{bottom:0;width:240px;height:80px}.t2{bottom:80px;width:170px;height:66px}
+.candle{position:absolute;bottom:146px;width:9px;height:42px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--mint) 0 5px,#fff 5px 10px)}
+.flame{position:absolute;left:-2px;top:-20px;width:13px;height:19px;border-radius:50% 50% 45% 45%;background:var(--gold);box-shadow:0 0 18px 6px #ffb34788;animation:flick .25s infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.1)}}
+.out .flame{display:none}
+.cut::after{content:"";position:absolute;left:142px;top:66px;width:6px;height:144px;background:var(--bg);transform:rotate(3deg)}
+.card{width:min(300px,100%);background:#fff;color:#3b1630;padding:14px 14px 20px;border-radius:12px;transform:rotate(-2deg);box-shadow:0 18px 40px #0007;cursor:pointer}
+.pic{height:300px;border-radius:6px;background:linear-gradient(140deg,#ffd9e6,#d9d4ff);display:grid;place-items:center;font-size:90px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card p{font:700 25px/1.2 Caveat,cursive;margin-top:12px}
+.letter{width:min(420px,100%);text-align:left;background:#fff6ec;color:#402035;border-radius:14px;padding:28px 22px;font:500 24px/1.35 Caveat,cursive;white-space:pre-wrap;min-height:420px}
+.conf{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<audio id="birthdayAudio" src="birthday-song.wav" preload="auto" loop></audio>
+
+<section class="on">
+  <p> Ek cheez banayi hai, sirf apke  liye 👀</p>
+  <h1>Sweta</h1>
+  <button id="start">Khol ke dekhiye</button>
+</section>
+
+<section>
+  <div class="bubble" id="chat" aria-live="polite"></div>
+  <button id="nextChat">Haan boliye</button>
+</section>
+
+<section>
+  <h2 id="popTitle">Saare balloons phodiye!</h2>
+  <div id="sky"></div>
+  <button class="hide" id="toCake">Ab cake time 🎂</button>
+</section>
+
+<section>
+  <h2>Happy Birthday, Sweta!</h2>
+  <div class="cake" id="cake">
+    <div class="tier t1"></div><div class="tier t2"></div>
+    <div class="candle" style="left:70px"><i class="flame"></i></div>
+    <div class="candle" style="left:115px"><i class="flame"></i></div>
+    <div class="candle" style="left:160px"><i class="flame"></i></div>
+  </div>
+  <p id="cakeMsg">Pehle wish maang. Mere liye treat wali bhi chalegi.</p>
+  <button id="cakeBtn">Candles bujhaiye</button>
+</section>
+
+<section>
+  <h2>Thodi si yaadein</h2>
+  <div class="card" id="card" role="button" tabindex="0"><div class="pic" id="pic"></div><p id="cap"></p></div>
+  <p>Photo pe tap kar</p>
+  <button id="toLetter">Ek aur cheez hai 💌</button>
+</section>
+
+<section>
+  <h2>Tere liye, dil se</h2>
+  <div class="letter" id="letter"></div>
+  <button class="hide" id="replay">Phir se dekhiye </button>
+</section>
+
+<script>
+// ===== YAHAN EDIT KARO =====
+// Photo lagane ke liye: img mein file ka naam likho, e.g. 'photo1.jpg' (isi folder mein rakho)
+const PHOTOS = [
+  {img:'img1 (1).png', icon:'📸', text:'Hamesha hasti rho aesa'},
+  {img:'img1 (2).png', icon:'🍕', text:'Hasi aur masti ke kuch yaadgar lamhe'},
+  {img:'img1 (3).png', icon:'🫶', text:'Tu meri sabse pyaari dost hai'}
+];
+const CHAT = [
+  'Sweta... sun na',
+  'Aaj tera din hai, toh aaj main tujhe tang nahi karunga',
+  '...matlab kam karunga 😌',
+  ' apke  liye kuch banaya hai'
+];
+const LETTER = `Oye Sweta,
+
+Happy Birthday yaar! 🎂
+
+Seedhi baat bolun? Tu meri best friend hai, aur yeh main roz nahi bolta, 
+
+Meri bakwaas sunne ke liye, galat hone pe seedha bolne ke liye, aur bina bole samajh jaane ke liye thank you.
+
+Is saal tujhe woh sab mile jo tu chahti hai. Khush reh, hasti reh, aur thoda kam drama kar (mazaak hai, drama chalu rakh, mera time pass hota hai).
+
+Ladenge, rooth bhi jayenge, par main kahin nahi ja raha.
+
+Aur haan, party kab de rahi hai?
+
+Tera best friend,
+Deepak`;
+// ===========================
+
+const $ = id => document.getElementById(id);
+const screens = [...document.querySelectorAll('section')];
+const show = i => { screens.forEach((s,n)=>s.classList.toggle('on',n===i)); scrollTo(0,0); };
+const colors = ['#ff5c93','#ffd36e','#5ef0c0','#7cc4ff','#c59bff'];
+function confetti(){
+  for(let i=0;i<70;i++){
+    const c=document.createElement('i'); c.className='conf';
+    c.style.cssText=`left:${Math.random()*98}%;background:${colors[i%5]};animation-delay:${Math.random()*.8}s`;
+    document.body.append(c); setTimeout(()=>c.remove(),4000);
+  }
+}
+// music: song.mp3 ho toh woh, warna chhoti si birthday tune
+let audio;
+function tune(){
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+  audio=audio||new C(); audio.resume();
+  const notes=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+  let t=audio.currentTime+.1;
+  for(const [f,d] of notes){
+    const o=audio.createOscillator(),g=audio.createGain(),len=d*.45;
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len);t+=len;
+  }
+}
+
+const birthdayAudio = $('birthdayAudio');
+let musicFallback = false;
+function playMusic(){
+  birthdayAudio.play().catch(()=>{
+    if(!musicFallback){musicFallback=true;tune()}
+  });
+}
+function stopFallbackMusic(){
+  if(audio && audio.state==='running') audio.suspend();
+}
+
+let line=0;
+function say(){ $('chat').textContent=CHAT[line]; }
+$('start').onclick=()=>{playMusic();line=0;say();show(1)};
+$('nextChat').onclick=()=>{ if(++line<CHAT.length) say(); else {balloons();show(2)} };
+
+function balloons(){
+  const sky=$('sky'); sky.innerHTML=''; let left=4;
+  $('toCake').classList.add('hide');
+  ['Tu','sabse','best','hai'].forEach((w,i)=>{
+    const b=document.createElement('button'); b.className='bal';
+    b.setAttribute('aria-label','Balloon phodo');
+    const x=i*25+1, y=i%2?150:110;
+    b.style.cssText=`left:${x}%;top:${y}px;background:${colors[i]};animation-delay:${i*.3}s`;
+    b.onclick=()=>{
+      b.remove();
+      const s=document.createElement('span'); s.className='word'; s.textContent=w;
+      s.style.cssText=`left:${x}%;top:${y+30}px`; sky.append(s);
+      if(!--left){$('toCake').classList.remove('hide');confetti()}
+    };
+    sky.append(b);
+  });
+}
+let step=0;
+$('toCake').onclick=()=>{step=0;$('cake').className='cake';$('cakeBtn').textContent='Candles bujha';$('cakeMsg').textContent='Pehle wish maang. Mere liye treat wali bhi chalegi.';show(3);playMusic()};
+$('cakeBtn').onclick=()=>{
+  step++;
+  if(step===1){$('cake').classList.add('out');$('cakeMsg').textContent='Yayyy! Wish pakka poori hogi ✨';$('cakeBtn').textContent='Cake kaat';confetti()}
+  else if(step===2){$('cake').classList.add('cut');$('cakeMsg').textContent='Sabse bada piece mera. Koi behes nahi.';$('cakeBtn').textContent='Aage chal';confetti()}
+  else {n=0;photo();show(4)}
+};
+
+let n=0;
+function photo(){
+  const p=PHOTOS[n%PHOTOS.length], box=$('pic');
+  box.textContent=p.icon;
+  if(p.img){const im=new Image();im.alt=p.text;im.onload=()=>box.replaceChildren(im);im.src=p.img}
+  $('cap').textContent=p.text;
+}
+$('card').onclick=()=>{n++;photo()};
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click()}};
+
+let timer;
+$('toLetter').onclick=()=>{
+  show(5); clearInterval(timer); let i=0; const chars=[...LETTER];
+  $('letter').textContent=''; $('replay').classList.add('hide');
+  timer=setInterval(()=>{
+    $('letter').textContent+=chars[i++];
+    if(i>=chars.length){clearInterval(timer);$('replay').classList.remove('hide');confetti()}
+  },32);
+};
+$('replay').onclick=()=>show(0);
+</script>
+</body>
+</html>
